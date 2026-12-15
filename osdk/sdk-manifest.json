@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-dougaka-kodomo-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiDougakaKodomo",
+  "ontologySha256": "1af763f438d98325e78613219806961471d3152881b2716fc6e525848f42157e",
+  "ontologyMetadataSha256": "9f1c8932591b488c4f40b91745c737b6b14428c47b5c4043a5a1df87674c586c",
+  "sdkTreeSha256": "17a0363aae1566a8eac85ac27a8fceb8ce74737a37aa3eabc44b95bf1bd6d77e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "78c2eb08744e76986b2945322cd234b5cd435cc237ec45ca6911d8db2461ade1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4dc77b0741e588e35995a0731731cdea98e3a4593d259be7c35230e37208b6f5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ae0ca9c9f204959f458c70a67bf3e8bdfe10d54f87e7ad2d0558ea4e94c2ebf1"
+    },
+    {
+      "path": "sdk/ontology/actions/generateSongSpec.ts",
+      "sha256": "fe8ec8c408ac97db5f002d74c7b3c25931515e431edee8f25b1736056cc4a373"
+    },
+    {
+      "path": "sdk/ontology/actions/publishToPlatform.ts",
+      "sha256": "b00c57bfda37fb7dc921f325a162e8a93562f20e4a93bb053c626569b719f666"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCharacter.ts",
+      "sha256": "7389de7d42c0e1566245ff695f0c533ad3459db7771985baa7f464c54b147fde"
+    },
+    {
+      "path": "sdk/ontology/actions/renderMedia.ts",
+      "sha256": "15c545adbcb1c2b4a546e313085ee112044fb3193e87dc88514191ae34f017f4"
+    },
+    {
+      "path": "sdk/ontology/actions/runSafetyGate.ts",
+      "sha256": "bf7f8b0440db6c00a9aabb397e36799083bd4274f7edb10b28219ddca53c1c56"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "dc4d890349aaae6abe41d3b437629738d4143dde326dbce243c50a16ae78a4d7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4adad5085eb9e25d29c0c94ed66039fee825eb0891d6791c3becac4a3f231ffa"
+    },
+    {
+      "path": "sdk/ontology/objects/CharacterProfile.ts",
+      "sha256": "8bdfc715c72391937602e5b2bf733b45533ab999faca527d75916b88bc40711a"
+    },
+    {
+      "path": "sdk/ontology/objects/CurriculumTopic.ts",
+      "sha256": "81a20215d43fba61ffb89cab524f8ca5cf2db96adcd0af128a4fb0d704e07bda"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicationRecord.ts",
+      "sha256": "d552814dbbfb0062f3c5b4fb5087d338f6b4cbe484863b36a96640446bea7093"
+    },
+    {
+      "path": "sdk/ontology/objects/RenderedMediaArtifact.ts",
+      "sha256": "9138f69cd29d036e9917ec0747f7cce4274e8835db1ba24de2a5513f7c1e5f86"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyGateResult.ts",
+      "sha256": "f0311c86488623a7120dd6c685a94d00cca1792b15ce7578f79285b360e00bf1"
+    },
+    {
+      "path": "sdk/ontology/objects/SongSpec.ts",
+      "sha256": "ab2608e5fb6c63cf7cb41fbf63ed6c3c4800cd54cee08bcade18edfc90067474"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

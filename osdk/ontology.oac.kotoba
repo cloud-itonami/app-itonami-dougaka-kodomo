@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-dougaka-kodomo
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dougakakodomo.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-dougaka-kodomo")
+  (:iri-base "https://itonami.cloud/ns/dougaka-kodomo#")
+
+  (class :dougaka-kodomo/SongSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kodomo/DomainGovernedArtifact])
+    (:primary-key :dougaka-kodomo/entityId)
+    (:required [:dougaka-kodomo/entityId :dougaka-kodomo/songTitle :dougaka-kodomo/lyricsEdn :dougaka-kodomo/melodyEdn :dougaka-kodomo/storyboardEdn :dougaka-kodomo/repetitionRatio :dougaka-kodomo/melodyRangeSemitones])
+    (:invariant "A SongSpec must have sectionCount >= 2, repetitionRatio between 0.0 and 1.0, melodyRangeSemitones <= 24, and targetAgeBand must match one of")
+    (:meaning "Domain invariant enforcing structural validity of song specifications"))
+
+  (class :dougaka-kodomo/CurriculumTopic
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kodomo/DomainGovernedArtifact])
+    (:primary-key :dougaka-kodomo/entityId)
+    (:required [:dougaka-kodomo/entityId :dougaka-kodomo/topicName :dougaka-kodomo/topicDescription :dougaka-kodomo/vocabularyLevel :dougaka-kodomo/relatedCharacters :dougaka-kodomo/isActive])
+    (:invariant "A SafetyGateResult with passed=false must prevent any associated PublicationRecord from being created; flashFrequencyHz must not exceed 3.0")
+    (:meaning "Hard safety boundary that blocks publication on violation"))
+
+  (class :dougaka-kodomo/CharacterProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kodomo/DomainGovernedArtifact])
+    (:primary-key :dougaka-kodomo/entityId)
+    (:required [:dougaka-kodomo/entityId :dougaka-kodomo/characterName :dougaka-kodomo/spriteSheetPath :dougaka-kodomo/loopPlanEdn :dougaka-kodomo/voiceId :dougaka-kodomo/isProtagonist])
+    (:invariant "A CurriculumTopic with isActive=false must not have any new SongSpec links created; deactivation requires all downstream RenderedMediaArtifa")
+    (:meaning "Lifecycle state machine for curriculum topic activation"))
+
+  (class :dougaka-kodomo/SafetyGateResult
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kodomo/DomainGovernedArtifact])
+    (:primary-key :dougaka-kodomo/entityId)
+    (:required [:dougaka-kodomo/entityId :dougaka-kodomo/targetArtifactId :dougaka-kodomo/passed :dougaka-kodomo/loudnessDb :dougaka-kodomo/flashFrequencyHz :dougaka-kodomo/vocabularyAgeFit :dougaka-kodomo/coppaCompliant])
+    (:invariant "A CharacterProfile with isProtagonist=true must have a non-empty voiceId, and that voiceId must be valid for VOICEVOX song synthesis path.")
+    (:meaning "Consistency constraint between character and voice synthesis"))
+
+  (class :dougaka-kodomo/RenderedMediaArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kodomo/DomainGovernedArtifact])
+    (:primary-key :dougaka-kodomo/entityId)
+    (:required [:dougaka-kodomo/entityId :dougaka-kodomo/artifactType :dougaka-kodomo/outputPath :dougaka-kodomo/durationSeconds :dougaka-kodomo/resolutionWidth :dougaka-kodomo/resolutionHeight :dougaka-kodomo/renderStage])
+    (:invariant "No more than one PublicationRecord per day per platform may exist; cadenceSchedule must resolve to a valid cron expression with minimum 24-h")
+    (:meaning "Cadence scheduling guard preventing over-publishing"))
+
+  (class :dougaka-kodomo/PublicationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kodomo/DomainGovernedArtifact])
+    (:primary-key :dougaka-kodomo/entityId)
+    (:required [:dougaka-kodomo/entityId :dougaka-kodomo/platform :dougaka-kodomo/madeForKids :dougaka-kodomo/cadenceSchedule :dougaka-kodomo/publishedAt :dougaka-kodomo/externalUrl :dougaka-kodomo/creditAcknowledged])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Record of a published song video to an external platform, including madeForKids flag, cadence scheduling, and Aozora distribution metadata."))
+
+  (relation :dougaka-kodomo/topicDrivesSongSpec
+    (:from :dougaka-kodomo/CurriculumTopic)
+    (:to :dougaka-kodomo/SongSpec)
+    (:foreign-key :dougaka-kodomo/entityId))
+
+  (relation :dougaka-kodomo/songSpecProducesArtifact
+    (:from :dougaka-kodomo/SongSpec)
+    (:to :dougaka-kodomo/RenderedMediaArtifact)
+    (:foreign-key :dougaka-kodomo/entityId))
+
+  (relation :dougaka-kodomo/characterAppearsInSong
+    (:from :dougaka-kodomo/CharacterProfile)
+    (:to :dougaka-kodomo/SongSpec)
+    (:foreign-key :dougaka-kodomo/entityId))
+
+  (relation :dougaka-kodomo/artifactEvaluatedByGate
+    (:from :dougaka-kodomo/RenderedMediaArtifact)
+    (:to :dougaka-kodomo/SafetyGateResult)
+    (:foreign-key :dougaka-kodomo/entityId))
+
+  (relation :dougaka-kodomo/artifactPublishedAs
+    (:from :dougaka-kodomo/RenderedMediaArtifact)
+    (:to :dougaka-kodomo/PublicationRecord)
+    (:foreign-key :dougaka-kodomo/entityId))
+
+  (action :dougaka-kodomo/generate-song-spec
+    (:target :dougaka-kodomo/SongSpec)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invoke the song planner to produce a new song spec EDN from a curriculum topic, including lyrics, melody, and storyboard."))
+
+  (action :dougaka-kodomo/run-safety-gate
+    (:target :dougaka-kodomo/SafetyGateResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute the deterministic safety boundary checks (loudness, flash, vocabulary, COPPA, IP similarity) against a rendered artifact."))
+
+  (action :dougaka-kodomo/render-media
+    (:target :dougaka-kodomo/RenderedMediaArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger the compose and render pipeline to produce a video or audio artifact from an approved song spec."))
+
+  (action :dougaka-kodomo/publish-to-platform
+    (:target :dougaka-kodomo/PublicationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish a safety-gated rendered artifact to an external platform with madeForKids flag and cadence scheduling."))
+
+  (action :dougaka-kodomo/register-character
+    (:target :dougaka-kodomo/CharacterProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a character profile with sprite sheet, loop animation plan, and voice synthesis binding."))
+
+)
