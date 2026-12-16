@@ -2,8 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CurriculumTopic } from './CurriculumTopic.js';
-import type { RenderedMediaArtifact } from './RenderedMediaArtifact.js';
 import type { CharacterProfile } from './CharacterProfile.js';
+import type { SafetyGateResult } from './SafetyGateResult.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +19,35 @@ import type {
 
 export namespace SongSpec {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lyricsEdn'
-    | 'melodyEdn'
-    | 'melodyRangeSemitones'
+    | 'melodyKey'
+    | 'ontologyVerificationState'
     | 'repetitionRatio'
-    | 'songTitle'
-    | 'storyboardEdn'
+    | 'repositoryAnchorId'
+    | 'sectionCount'
+    | 'tempoBpm'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly castCharacter: $SingleLinkAccessor<CharacterProfile>;
-    readonly renderedArtifacts: RenderedMediaArtifact.ObjectSet;
-    readonly sourceTopic: $SingleLinkAccessor<CurriculumTopic>;
+    readonly characters: CharacterProfile.ObjectSet;
+    readonly curriculumTopic: $SingleLinkAccessor<CurriculumTopic>;
+    readonly safetyResults: SafetyGateResult.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +81,15 @@ export namespace SongSpec {
     /**
      *   property status: active
      *
-     *   display name: 'LyricsEdn'
+     *   display name: 'MelodyKey'
      */
-    readonly lyricsEdn: $PropType['string'] | undefined;
+    readonly melodyKey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MelodyEdn'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly melodyEdn: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MelodyRangeSemitones'
-     */
-    readonly melodyRangeSemitones: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +99,27 @@ export namespace SongSpec {
     /**
      *   property status: active
      *
-     *   display name: 'SongTitle'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly songTitle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StoryboardEdn'
+     *   display name: 'SectionCount'
      */
-    readonly storyboardEdn: $PropType['string'] | undefined;
+    readonly sectionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TempoBpm'
+     */
+    readonly tempoBpm: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Title'
+     */
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +162,7 @@ export interface SongSpec extends $ObjectTypeDefinition {
     strictProps: SongSpec.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SongSpec';
-    description: 'EDN-encoded song specification containing lyrics, melody structure, storyboard, and repetition/call-and-response metadata for a single toddler edu-song.';
+    description: 'EDN-encoded song specification containing lyrics, melody structure, and storyboard for a single video.';
     displayName: 'Song Specification';
     icon: {
       type: 'blueprint';
@@ -157,20 +171,26 @@ export interface SongSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      castCharacter: $ObjectMetadata.Link<CharacterProfile, false>;
-      renderedArtifacts: $ObjectMetadata.Link<RenderedMediaArtifact, true>;
-      sourceTopic: $ObjectMetadata.Link<CurriculumTopic, false>;
+      characters: $ObjectMetadata.Link<CharacterProfile, true>;
+      curriculumTopic: $ObjectMetadata.Link<CurriculumTopic, false>;
+      safetyResults: $ObjectMetadata.Link<SafetyGateResult, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +224,15 @@ export interface SongSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LyricsEdn'
+       *   display name: 'MelodyKey'
        */
-      lyricsEdn: $PropertyDef<'string', 'nullable', 'single'>;
+      melodyKey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MelodyEdn'
+       *   display name: 'OntologyVerificationState'
        */
-      melodyEdn: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MelodyRangeSemitones'
-       */
-      melodyRangeSemitones: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +242,27 @@ export interface SongSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SongTitle'
+       *   display name: 'RepositoryAnchorId'
        */
-      songTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StoryboardEdn'
+       *   display name: 'SectionCount'
        */
-      storyboardEdn: $PropertyDef<'string', 'nullable', 'single'>;
+      sectionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TempoBpm'
+       */
+      tempoBpm: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Title'
+       */
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { SongSpec } from './SongSpec.js';
 import type { RenderedMediaArtifact } from './RenderedMediaArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,37 +18,47 @@ import type {
 
 export namespace SafetyGateResult {
   export type PropertyKeys =
-    | 'coppaCompliant'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'flashFrequencyHz'
+    | 'gateVerdict'
     | 'governanceStatus'
+    | 'ipSimilarityScore'
     | 'loudnessDb'
-    | 'passed'
-    | 'targetArtifactId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vocabularyAgeFit';
+    | 'vocabularyAgeScore';
 
   export interface Links {
-    readonly evaluatedArtifact: $SingleLinkAccessor<RenderedMediaArtifact>;
+    readonly mediaArtifacts: RenderedMediaArtifact.ObjectSet;
+    readonly songSpec: $SingleLinkAccessor<SongSpec>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoppaCompliant'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coppaCompliant: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationSeconds'
+     */
+    readonly durationSeconds: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +86,21 @@ export namespace SafetyGateResult {
     /**
      *   property status: active
      *
+     *   display name: 'GateVerdict'
+     */
+    readonly gateVerdict: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IpSimilarityScore'
+     */
+    readonly ipSimilarityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +110,15 @@ export namespace SafetyGateResult {
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetArtifactId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetArtifactId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +134,9 @@ export namespace SafetyGateResult {
     /**
      *   property status: active
      *
-     *   display name: 'VocabularyAgeFit'
+     *   display name: 'VocabularyAgeScore'
      */
-    readonly vocabularyAgeFit: $PropType['boolean'] | undefined;
+    readonly vocabularyAgeScore: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,8 +167,8 @@ export interface SafetyGateResult extends $ObjectTypeDefinition {
     strictProps: SafetyGateResult.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafetyGateResult';
-    description: 'Deterministic safety check result for a rendered song artifact, covering COPPA compliance, vocabulary age-fit, flash frequency, loudness, and IP similarity.';
-    displayName: 'Kids Safety Gate Result';
+    description: 'Deterministic kids-safety gate outcome covering COPPA, vocabulary age, flash frequency, loudness, and IP similarity checks.';
+    displayName: 'Safety Gate Result';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +176,14 @@ export interface SafetyGateResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatedArtifact: $ObjectMetadata.Link<RenderedMediaArtifact, false>;
+      mediaArtifacts: $ObjectMetadata.Link<RenderedMediaArtifact, true>;
+      songSpec: $ObjectMetadata.Link<SongSpec, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +192,21 @@ export interface SafetyGateResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoppaCompliant'
+       *   display name: 'CanonicalTargetId'
        */
-      coppaCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationSeconds'
+       */
+      durationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +234,21 @@ export interface SafetyGateResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GateVerdict'
+       */
+      gateVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IpSimilarityScore'
+       */
+      ipSimilarityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +258,15 @@ export interface SafetyGateResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'OntologyVerificationState'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetArtifactId'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetArtifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +282,9 @@ export interface SafetyGateResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VocabularyAgeFit'
+       *   display name: 'VocabularyAgeScore'
        */
-      vocabularyAgeFit: $PropertyDef<'boolean', 'nullable', 'single'>;
+      vocabularyAgeScore: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.SafetyGateResult';
     status: 'ACTIVE';

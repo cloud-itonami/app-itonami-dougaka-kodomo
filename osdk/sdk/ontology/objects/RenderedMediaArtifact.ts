@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SongSpec } from './SongSpec.js';
 import type { SafetyGateResult } from './SafetyGateResult.js';
 import type { PublicationRecord } from './PublicationRecord.js';
 import type {
@@ -19,33 +18,41 @@ import type {
 
 export namespace RenderedMediaArtifact {
   export type PropertyKeys =
-    | 'artifactType'
+    | 'artifactPath'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'outputPath'
-    | 'renderStage'
+    | 'mediaType'
+    | 'ontologyVerificationState'
+    | 'renderedAt'
+    | 'repositoryAnchorId'
     | 'resolutionHeight'
     | 'resolutionWidth'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gateResults: SafetyGateResult.ObjectSet;
     readonly publications: PublicationRecord.ObjectSet;
-    readonly sourceSongSpec: $SingleLinkAccessor<SongSpec>;
+    readonly safetyResult: $SingleLinkAccessor<SafetyGateResult>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactType'
+     *   display name: 'ArtifactPath'
      */
-    readonly artifactType: $PropType['string'] | undefined;
+    readonly artifactPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +92,27 @@ export namespace RenderedMediaArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'OutputPath'
+     *   display name: 'MediaType'
      */
-    readonly outputPath: $PropType['string'] | undefined;
+    readonly mediaType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenderStage'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly renderStage: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderedAt'
+     */
+    readonly renderedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +167,7 @@ export interface RenderedMediaArtifact extends $ObjectTypeDefinition {
     strictProps: RenderedMediaArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RenderedMediaArtifact';
-    description: 'Final rendered output of the pipeline — a video file or audio track produced from a song spec through the compose and render stages.';
+    description: 'Final rendered video or audio artifact produced by the ffmpeg composition pipeline.';
     displayName: 'Rendered Media Artifact';
     icon: {
       type: 'blueprint';
@@ -157,15 +176,14 @@ export interface RenderedMediaArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gateResults: $ObjectMetadata.Link<SafetyGateResult, true>;
       publications: $ObjectMetadata.Link<PublicationRecord, true>;
-      sourceSongSpec: $ObjectMetadata.Link<SongSpec, false>;
+      safetyResult: $ObjectMetadata.Link<SafetyGateResult, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +192,15 @@ export interface RenderedMediaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactType'
+       *   display name: 'ArtifactPath'
        */
-      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +240,27 @@ export interface RenderedMediaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutputPath'
+       *   display name: 'MediaType'
        */
-      outputPath: $PropertyDef<'string', 'nullable', 'single'>;
+      mediaType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenderStage'
+       *   display name: 'OntologyVerificationState'
        */
-      renderStage: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderedAt'
+       */
+      renderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "generate-song-spec": {
       "apiName": "generate-song-spec",
-      "description": "Invoke the song planner to produce a new song spec EDN from a curriculum topic, including lyrics, melody, and storyboard.",
+      "description": "Generate a song specification (lyrics, melody EDN, storyboard) from a curriculum topic using the pure-planner architecture.",
       "displayName": "Generate Song Spec",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,30 +109,21 @@
             }
           }
         },
-        "lyricsEdn": {
+        "melodyKey": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LyricsEdn",
-          "required": true,
+          "displayName": "MelodyKey",
+          "required": false,
           "typeClasses": []
         },
-        "melodyEdn": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MelodyEdn",
-          "required": true,
-          "typeClasses": []
-        },
-        "melodyRangeSemitones": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MelodyRangeSemitones",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -133,25 +133,43 @@
           },
           "description": "",
           "displayName": "RepetitionRatio",
-          "required": false,
-          "typeClasses": []
-        },
-        "songTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SongTitle",
           "required": true,
           "typeClasses": []
         },
-        "storyboardEdn": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StoryboardEdn",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "sectionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SectionCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "tempoBpm": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TempoBpm",
+          "required": false,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +196,7 @@
     },
     "publish-to-platform": {
       "apiName": "publish-to-platform",
-      "description": "Publish a safety-gated rendered artifact to an external platform with madeForKids flag and cadence scheduling.",
+      "description": "Publish a rendered media artifact to an external platform with madeForKids=true metadata and cadence scheduling.",
       "displayName": "Publish to Platform",
       "operations": [
         {
@@ -187,13 +205,22 @@
         }
       ],
       "parameters": {
-        "cadenceSchedule": {
+        "cadenceSlot": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CadenceSchedule",
-          "required": true,
+          "displayName": "CadenceSlot",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -203,15 +230,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "creditAcknowledged": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "CreditAcknowledged",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -258,15 +276,6 @@
               }
             }
           }
-        },
-        "externalUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExternalUrl",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -312,12 +321,21 @@
           "required": true,
           "typeClasses": []
         },
-        "platform": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Platform",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "platformName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlatformName",
           "required": true,
           "typeClasses": []
         },
@@ -327,6 +345,24 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishedUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublishedUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +390,7 @@
     },
     "register-character": {
       "apiName": "register-character",
-      "description": "Create or update a character profile with sprite sheet, loop animation plan, and voice synthesis binding.",
+      "description": "Register a new animated character profile with voice assignment and loop plan for use in song video generation.",
       "displayName": "Register Character",
       "operations": [
         {
@@ -363,12 +399,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "characterName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "CharacterName",
+          "required": true,
+          "typeClasses": []
+        },
+        "characterType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CharacterType",
           "required": true,
           "typeClasses": []
         },
@@ -461,31 +515,49 @@
             }
           }
         },
-        "isProtagonist": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsProtagonist",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "loopPlanEdn": {
+        "loopPlan": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LoopPlanEdn",
+          "displayName": "LoopPlan",
           "required": true,
           "typeClasses": []
         },
-        "spriteSheetPath": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SpriteSheetPath",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -521,8 +593,8 @@
     },
     "render-media": {
       "apiName": "render-media",
-      "description": "Trigger the compose and render pipeline to produce a video or audio artifact from an approved song spec.",
-      "displayName": "Render Media Artifact",
+      "description": "Invoke the ffmpeg composition pipeline to produce a beat-synced loop animation video or audio artifact.",
+      "displayName": "Render Media",
       "operations": [
         {
           "objectTypeApiName": "RenderedMediaArtifact",
@@ -530,13 +602,22 @@
         }
       ],
       "parameters": {
-        "artifactType": {
+        "artifactPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactType",
+          "displayName": "ArtifactPath",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -554,7 +635,7 @@
           },
           "description": "",
           "displayName": "DurationSeconds",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -637,21 +718,39 @@
             }
           }
         },
-        "outputPath": {
+        "mediaType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OutputPath",
+          "displayName": "MediaType",
           "required": true,
           "typeClasses": []
         },
-        "renderStage": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RenderStage",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RenderedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +769,7 @@
           },
           "description": "",
           "displayName": "ResolutionWidth",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -697,8 +796,8 @@
     },
     "run-safety-gate": {
       "apiName": "run-safety-gate",
-      "description": "Execute the deterministic safety boundary checks (loudness, flash, vocabulary, COPPA, IP similarity) against a rendered artifact.",
-      "displayName": "Run Kids Safety Gate",
+      "description": "Execute the deterministic kids-safety gate (COPPA, vocabulary age, flash frequency, loudness, IP similarity) on a song spec.",
+      "displayName": "Run Safety Gate",
       "operations": [
         {
           "objectTypeApiName": "SafetyGateResult",
@@ -706,12 +805,12 @@
         }
       ],
       "parameters": {
-        "coppaCompliant": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CoppaCompliant",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -722,6 +821,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "durationSeconds": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DurationSeconds",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -775,7 +883,16 @@
           },
           "description": "",
           "displayName": "FlashFrequencyHz",
-          "required": false,
+          "required": true,
+          "typeClasses": []
+        },
+        "gateVerdict": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateVerdict",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -813,6 +930,15 @@
             }
           }
         },
+        "ipSimilarityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "IpSimilarityScore",
+          "required": false,
+          "typeClasses": []
+        },
         "loudnessDb": {
           "dataType": {
             "type": "double"
@@ -822,22 +948,22 @@
           "required": true,
           "typeClasses": []
         },
-        "passed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Passed",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetArtifactId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetArtifactId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -858,12 +984,12 @@
           "required": true,
           "typeClasses": []
         },
-        "vocabularyAgeFit": {
+        "vocabularyAgeScore": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "VocabularyAgeFit",
+          "displayName": "VocabularyAgeScore",
           "required": false,
           "typeClasses": []
         }
@@ -874,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-dougaka-kodomo under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CharacterProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -993,10 +1111,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "featuredSongs",
-          "cardinality": "MANY",
-          "displayName": "featuredSongs",
-          "linkTypeRid": "ri.CharacterProfile.character-appears-in-song.SongSpec",
+          "apiName": "songSpec",
+          "cardinality": "ONE",
+          "displayName": "songSpec",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SongSpec.song-spec-characters.CharacterProfile",
           "objectTypeApiName": "SongSpec",
           "status": "ACTIVE"
         }
@@ -1005,7 +1124,7 @@
         "aliases": [],
         "apiName": "CharacterProfile",
         "datasources": [],
-        "description": "Visual and behavioral profile for a 2D cutout character used in loop animation, including sprite references and motion primitives.",
+        "description": "Animated character definition used in cutout 2D loop animation for preschool videos.",
         "displayName": "Character Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1015,12 +1134,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharacterProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "characterName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "CharacterName",
             "rid": "ri.CharacterProfile.characterName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "characterType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CharacterType",
+            "rid": "ri.CharacterProfile.characterType",
             "status": {
               "type": "active"
             },
@@ -1087,36 +1230,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isProtagonist": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsProtagonist",
-            "rid": "ri.CharacterProfile.isProtagonist",
+            "displayName": "IsActive",
+            "rid": "ri.CharacterProfile.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "loopPlanEdn": {
+          "loopPlan": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LoopPlanEdn",
-            "rid": "ri.CharacterProfile.loopPlanEdn",
+            "displayName": "LoopPlan",
+            "rid": "ri.CharacterProfile.loopPlan",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "spriteSheetPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SpriteSheetPath",
-            "rid": "ri.CharacterProfile.spriteSheetPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharacterProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.CharacterProfile.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharacterProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1169,7 +1336,7 @@
     "CurriculumTopic": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,11 +1345,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "generatedSongSpecs",
+          "apiName": "songSpecs",
           "cardinality": "MANY",
-          "displayName": "generatedSongSpecs",
-          "linkTypeRid": "ri.CurriculumTopic.topic-drives-song-spec.SongSpec",
+          "displayName": "songSpecs",
+          "linkTypeRid": "ri.CurriculumTopic.topic-song-specs.SongSpec",
           "objectTypeApiName": "SongSpec",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dougaka-kodomo-to-repository-anchor.CurriculumTopic",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dougaka-kodomo-to-canonical-parent.CurriculumTopic",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1190,7 +1375,7 @@
         "aliases": [],
         "apiName": "CurriculumTopic",
         "datasources": [],
-        "description": "A single educational topic from the preschool curriculum that drives song generation, such as animals, colors, or numbers.",
+        "description": "A single preschool learning theme (e.g. animals, colors, numbers) that drives song generation.",
         "displayName": "Curriculum Topic",
         "icon": {
           "color": "#2D72D2",
@@ -1200,6 +1385,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "ageRangeMax": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AgeRangeMax",
+            "rid": "ri.CurriculumTopic.ageRangeMax",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ageRangeMin": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AgeRangeMin",
+            "rid": "ri.CurriculumTopic.ageRangeMin",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CurriculumTopic.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1260,36 +1481,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isicCode": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.CurriculumTopic.isActive",
+            "displayName": "IsicCode",
+            "rid": "ri.CurriculumTopic.isicCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relatedCharacters": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelatedCharacters",
-            "rid": "ri.CurriculumTopic.relatedCharacters",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CurriculumTopic.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "topicDescription": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TopicDescription",
-            "rid": "ri.CurriculumTopic.topicDescription",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CurriculumTopic.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1354,7 +1575,7 @@
     "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1363,11 +1584,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "publishedArtifact",
+          "apiName": "mediaArtifact",
           "cardinality": "ONE",
-          "displayName": "publishedArtifact",
+          "displayName": "mediaArtifact",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RenderedMediaArtifact.artifact-published-as.PublicationRecord",
+          "linkTypeRid": "ri.RenderedMediaArtifact.media-artifact-publications.PublicationRecord",
           "objectTypeApiName": "RenderedMediaArtifact",
           "status": "ACTIVE"
         }
@@ -1376,7 +1597,7 @@
         "aliases": [],
         "apiName": "PublicationRecord",
         "datasources": [],
-        "description": "Record of a published song video to an external platform, including madeForKids flag, cadence scheduling, and Aozora distribution metadata.",
+        "description": "Record of a published video to an external platform with madeForKids metadata and cadence scheduling.",
         "displayName": "Publication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1386,12 +1607,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cadenceSchedule": {
+          "cadenceSlot": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CadenceSchedule",
-            "rid": "ri.PublicationRecord.cadenceSchedule",
+            "displayName": "CadenceSlot",
+            "rid": "ri.PublicationRecord.cadenceSlot",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1404,18 +1637,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.PublicationRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "creditAcknowledged": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "CreditAcknowledged",
-            "rid": "ri.PublicationRecord.creditAcknowledged",
             "status": {
               "type": "active"
             },
@@ -1458,18 +1679,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "externalUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExternalUrl",
-            "rid": "ri.PublicationRecord.externalUrl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1494,12 +1703,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "platform": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Platform",
-            "rid": "ri.PublicationRecord.platform",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "platformName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlatformName",
+            "rid": "ri.PublicationRecord.platformName",
             "status": {
               "type": "active"
             },
@@ -1512,6 +1733,30 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.PublicationRecord.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublishedUrl",
+            "rid": "ri.PublicationRecord.publishedUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1552,7 +1797,7 @@
     "RenderedMediaArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1561,19 +1806,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceSongSpec",
+          "apiName": "safetyResult",
           "cardinality": "ONE",
-          "displayName": "sourceSongSpec",
+          "displayName": "safetyResult",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SongSpec.song-spec-produces-artifact.RenderedMediaArtifact",
-          "objectTypeApiName": "SongSpec",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "gateResults",
-          "cardinality": "MANY",
-          "displayName": "gateResults",
-          "linkTypeRid": "ri.RenderedMediaArtifact.artifact-evaluated-by-gate.SafetyGateResult",
+          "linkTypeRid": "ri.SafetyGateResult.safety-result-media-artifacts.RenderedMediaArtifact",
           "objectTypeApiName": "SafetyGateResult",
           "status": "ACTIVE"
         },
@@ -1581,7 +1818,7 @@
           "apiName": "publications",
           "cardinality": "MANY",
           "displayName": "publications",
-          "linkTypeRid": "ri.RenderedMediaArtifact.artifact-published-as.PublicationRecord",
+          "linkTypeRid": "ri.RenderedMediaArtifact.media-artifact-publications.PublicationRecord",
           "objectTypeApiName": "PublicationRecord",
           "status": "ACTIVE"
         }
@@ -1590,7 +1827,7 @@
         "aliases": [],
         "apiName": "RenderedMediaArtifact",
         "datasources": [],
-        "description": "Final rendered output of the pipeline — a video file or audio track produced from a song spec through the compose and render stages.",
+        "description": "Final rendered video or audio artifact produced by the ffmpeg composition pipeline.",
         "displayName": "Rendered Media Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1600,12 +1837,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactType": {
+          "artifactPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactType",
-            "rid": "ri.RenderedMediaArtifact.artifactType",
+            "displayName": "ArtifactPath",
+            "rid": "ri.RenderedMediaArtifact.artifactPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenderedMediaArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1684,24 +1933,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outputPath": {
+          "mediaType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OutputPath",
-            "rid": "ri.RenderedMediaArtifact.outputPath",
+            "displayName": "MediaType",
+            "rid": "ri.RenderedMediaArtifact.mediaType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderStage": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RenderStage",
-            "rid": "ri.RenderedMediaArtifact.renderStage",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenderedMediaArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RenderedAt",
+            "rid": "ri.RenderedMediaArtifact.renderedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenderedMediaArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1766,7 +2039,7 @@
     "SafetyGateResult": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1775,11 +2048,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "evaluatedArtifact",
+          "apiName": "songSpec",
           "cardinality": "ONE",
-          "displayName": "evaluatedArtifact",
+          "displayName": "songSpec",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RenderedMediaArtifact.artifact-evaluated-by-gate.SafetyGateResult",
+          "linkTypeRid": "ri.SongSpec.song-spec-safety-results.SafetyGateResult",
+          "objectTypeApiName": "SongSpec",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "mediaArtifacts",
+          "cardinality": "MANY",
+          "displayName": "mediaArtifacts",
+          "linkTypeRid": "ri.SafetyGateResult.safety-result-media-artifacts.RenderedMediaArtifact",
           "objectTypeApiName": "RenderedMediaArtifact",
           "status": "ACTIVE"
         }
@@ -1788,8 +2069,8 @@
         "aliases": [],
         "apiName": "SafetyGateResult",
         "datasources": [],
-        "description": "Deterministic safety check result for a rendered song artifact, covering COPPA compliance, vocabulary age-fit, flash frequency, loudness, and IP similarity.",
-        "displayName": "Kids Safety Gate Result",
+        "description": "Deterministic kids-safety gate outcome covering COPPA, vocabulary age, flash frequency, loudness, and IP similarity checks.",
+        "displayName": "Safety Gate Result",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1798,12 +2079,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coppaCompliant": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CoppaCompliant",
-            "rid": "ri.SafetyGateResult.coppaCompliant",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafetyGateResult.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1816,6 +2097,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SafetyGateResult.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationSeconds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DurationSeconds",
+            "rid": "ri.SafetyGateResult.durationSeconds",
             "status": {
               "type": "active"
             },
@@ -1870,12 +2163,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gateVerdict": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateVerdict",
+            "rid": "ri.SafetyGateResult.gateVerdict",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.SafetyGateResult.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ipSimilarityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "IpSimilarityScore",
+            "rid": "ri.SafetyGateResult.ipSimilarityScore",
             "status": {
               "type": "active"
             },
@@ -1894,24 +2211,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Passed",
-            "rid": "ri.SafetyGateResult.passed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafetyGateResult.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetArtifactId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetArtifactId",
-            "rid": "ri.SafetyGateResult.targetArtifactId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafetyGateResult.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1942,12 +2259,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vocabularyAgeFit": {
+          "vocabularyAgeScore": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "VocabularyAgeFit",
-            "rid": "ri.SafetyGateResult.vocabularyAgeFit",
+            "displayName": "VocabularyAgeScore",
+            "rid": "ri.SafetyGateResult.vocabularyAgeScore",
             "status": {
               "type": "active"
             },
@@ -1964,7 +2281,7 @@
     "SongSpec": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1973,29 +2290,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceTopic",
+          "apiName": "curriculumTopic",
           "cardinality": "ONE",
-          "displayName": "sourceTopic",
+          "displayName": "curriculumTopic",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CurriculumTopic.topic-drives-song-spec.SongSpec",
+          "linkTypeRid": "ri.CurriculumTopic.topic-song-specs.SongSpec",
           "objectTypeApiName": "CurriculumTopic",
           "status": "ACTIVE"
         },
         {
-          "apiName": "renderedArtifacts",
+          "apiName": "characters",
           "cardinality": "MANY",
-          "displayName": "renderedArtifacts",
-          "linkTypeRid": "ri.SongSpec.song-spec-produces-artifact.RenderedMediaArtifact",
-          "objectTypeApiName": "RenderedMediaArtifact",
+          "displayName": "characters",
+          "linkTypeRid": "ri.SongSpec.song-spec-characters.CharacterProfile",
+          "objectTypeApiName": "CharacterProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "castCharacter",
-          "cardinality": "ONE",
-          "displayName": "castCharacter",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CharacterProfile.character-appears-in-song.SongSpec",
-          "objectTypeApiName": "CharacterProfile",
+          "apiName": "safetyResults",
+          "cardinality": "MANY",
+          "displayName": "safetyResults",
+          "linkTypeRid": "ri.SongSpec.song-spec-safety-results.SafetyGateResult",
+          "objectTypeApiName": "SafetyGateResult",
           "status": "ACTIVE"
         }
       ],
@@ -2003,7 +2319,7 @@
         "aliases": [],
         "apiName": "SongSpec",
         "datasources": [],
-        "description": "EDN-encoded song specification containing lyrics, melody structure, storyboard, and repetition/call-and-response metadata for a single toddler edu-song.",
+        "description": "EDN-encoded song specification containing lyrics, melody structure, and storyboard for a single video.",
         "displayName": "Song Specification",
         "icon": {
           "color": "#2D72D2",
@@ -2013,6 +2329,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SongSpec.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2073,36 +2401,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lyricsEdn": {
+          "melodyKey": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LyricsEdn",
-            "rid": "ri.SongSpec.lyricsEdn",
+            "displayName": "MelodyKey",
+            "rid": "ri.SongSpec.melodyKey",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "melodyEdn": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MelodyEdn",
-            "rid": "ri.SongSpec.melodyEdn",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "melodyRangeSemitones": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MelodyRangeSemitones",
-            "rid": "ri.SongSpec.melodyRangeSemitones",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SongSpec.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2121,24 +2437,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "songTitle": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SongTitle",
-            "rid": "ri.SongSpec.songTitle",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SongSpec.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storyboardEdn": {
+          "sectionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SectionCount",
+            "rid": "ri.SongSpec.sectionCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tempoBpm": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TempoBpm",
+            "rid": "ri.SongSpec.tempoBpm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StoryboardEdn",
-            "rid": "ri.SongSpec.storyboardEdn",
+            "displayName": "Title",
+            "rid": "ri.SongSpec.title",
             "status": {
               "type": "active"
             },
@@ -2175,54 +2515,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dougakaKodomoGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "dougakaKodomoGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dougaka-kodomo-to-repository-anchor.CurriculumTopic",
+          "objectTypeApiName": "CurriculumTopic",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dougakaKodomoDomainItems",
+          "cardinality": "MANY",
+          "displayName": "dougakaKodomoDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dougaka-kodomo-to-canonical-parent.CurriculumTopic",
+          "objectTypeApiName": "CurriculumTopic",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiDougakaKodomo",
-    "description": "Ontology for the toddler educational song video generation pipeline covering song specs, safety gates, curriculum topics, characters, and rendered media artifacts.",
-    "displayName": "Preschool Edu-Song Pipeline",
+    "description": "Ontology for the toddler educational song-video generation pipeline covering curriculum topics, song specifications, character profiles, safety gate results, rendered media artifacts, and publication",
+    "displayName": "Dougaka Kodomo Preschool Song Pipeline",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-dougaka-kodomo-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

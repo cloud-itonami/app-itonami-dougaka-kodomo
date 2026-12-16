@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-dougaka-kodomo
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.dougakakodomo.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-dougaka-kodomo")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3078)
+    (:md/sha256 "e0dee4571f264f1009ae6c541af01ef6a467418cfe5a3fb1afb6d8212b3e9957"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/PHASE-C-CADENCE.md")
+    (:md/role :doc)
+    (:md/bytes 5707)
+    (:md/sha256 "b706075836de2d60d1976379e05b4d39d0bcd7b8d17df636f7dff6b2136d4ba6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 13656)
+    (:md/sha256 "586197f61f971e1787dd412a2b16f622260ecce88d30bba0fc302eb5eefa3cd8"))
+
+)
