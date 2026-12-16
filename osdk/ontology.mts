@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,99 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-dougaka-kodomo under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objSongSpec = defineObject({
-  apiName: "SongSpec",
-  displayName: "Song Specification",
-  pluralDisplayName: "Song Specifications",
-  description: "EDN-encoded song specification containing lyrics, melody structure, storyboard, and repetition/call-and-response metadata for a single toddler edu-song.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    songTitle: str(),
-    lyricsEdn: str(),
-    melodyEdn: str(),
-    storyboardEdn: str(),
-    repetitionRatio: dbl(),
-    melodyRangeSemitones: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objCurriculumTopic = defineObject({
   apiName: "CurriculumTopic",
   displayName: "Curriculum Topic",
   pluralDisplayName: "Curriculum Topics",
-  description: "A single educational topic from the preschool curriculum that drives song generation, such as animals, colors, or numbers.",
+  description: "A single preschool learning theme (e.g. animals, colors, numbers) that drives song generation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     topicName: str(),
-    topicDescription: str(),
+    ageRangeMin: int(),
+    ageRangeMax: int(),
     vocabularyLevel: str(),
-    relatedCharacters: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isicCode: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSongSpec = defineObject({
+  apiName: "SongSpec",
+  displayName: "Song Specification",
+  pluralDisplayName: "Song Specifications",
+  description: "EDN-encoded song specification containing lyrics, melody structure, and storyboard for a single video.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    title: str(),
+    sectionCount: int(),
+    repetitionRatio: dbl(),
+    melodyKey: str(),
+    tempoBpm: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,21 +182,25 @@ export const objCharacterProfile = defineObject({
   apiName: "CharacterProfile",
   displayName: "Character Profile",
   pluralDisplayName: "Character Profiles",
-  description: "Visual and behavioral profile for a 2D cutout character used in loop animation, including sprite references and motion primitives.",
+  description: "Animated character definition used in cutout 2D loop animation for preschool videos.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     characterName: str(),
-    spriteSheetPath: str(),
-    loopPlanEdn: str(),
+    characterType: str(),
+    loopPlan: str(),
     voiceId: str(),
-    isProtagonist: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,24 +208,27 @@ export const objCharacterProfile = defineObject({
 
 export const objSafetyGateResult = defineObject({
   apiName: "SafetyGateResult",
-  displayName: "Kids Safety Gate Result",
-  pluralDisplayName: "Kids Safety Gate Results",
-  description: "Deterministic safety check result for a rendered song artifact, covering COPPA compliance, vocabulary age-fit, flash frequency, loudness, and IP similarity.",
+  displayName: "Safety Gate Result",
+  pluralDisplayName: "Safety Gate Results",
+  description: "Deterministic kids-safety gate outcome covering COPPA, vocabulary age, flash frequency, loudness, and IP similarity checks.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    targetArtifactId: str(),
-    passed: bool(),
+    gateVerdict: str(),
     loudnessDb: dbl(),
     flashFrequencyHz: dbl(),
-    vocabularyAgeFit: bool(),
-    coppaCompliant: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    vocabularyAgeScore: int(),
+    ipSimilarityScore: dbl(),
+    durationSeconds: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,22 +238,25 @@ export const objRenderedMediaArtifact = defineObject({
   apiName: "RenderedMediaArtifact",
   displayName: "Rendered Media Artifact",
   pluralDisplayName: "Rendered Media Artifacts",
-  description: "Final rendered output of the pipeline — a video file or audio track produced from a song spec through the compose and render stages.",
+  description: "Final rendered video or audio artifact produced by the ffmpeg composition pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    artifactType: str(),
-    outputPath: str(),
-    durationSeconds: int(),
+    artifactPath: str(),
+    mediaType: str(),
     resolutionWidth: int(),
     resolutionHeight: int(),
-    renderStage: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    durationSeconds: int(),
+    renderedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,121 +266,123 @@ export const objPublicationRecord = defineObject({
   apiName: "PublicationRecord",
   displayName: "Publication Record",
   pluralDisplayName: "Publication Records",
-  description: "Record of a published song video to an external platform, including madeForKids flag, cadence scheduling, and Aozora distribution metadata.",
+  description: "Record of a published video to an external platform with madeForKids metadata and cadence scheduling.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    platform: str(),
+    platformName: str(),
     madeForKids: bool(),
-    cadenceSchedule: str(),
+    publishedUrl: str(),
+    cadenceSlot: str(),
     publishedAt: ts(),
-    externalUrl: str(),
-    creditAcknowledged: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkTopicDrivesSongSpec = defineLink({
-  apiName: "topicDrivesSongSpec",
+export const linkTopicSongSpecs = defineLink({
+  apiName: "topicSongSpecs",
   one: {
     object: objCurriculumTopic,
     metadata: {
-      apiName: "generatedSongSpecs",
-      displayName: "generatedSongSpecs",
-      pluralDisplayName: "generatedSongSpecs",
+      apiName: "songSpecs",
+      displayName: "songSpecs",
+      pluralDisplayName: "songSpecs",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSongSpec,
     metadata: {
-      apiName: "sourceTopic",
-      displayName: "sourceTopic",
-      pluralDisplayName: "sourceTopic",
+      apiName: "curriculumTopic",
+      displayName: "curriculumTopic",
+      pluralDisplayName: "curriculumTopic",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSongSpecProducesArtifact = defineLink({
-  apiName: "songSpecProducesArtifact",
+export const linkSongSpecCharacters = defineLink({
+  apiName: "songSpecCharacters",
   one: {
     object: objSongSpec,
     metadata: {
-      apiName: "renderedArtifacts",
-      displayName: "renderedArtifacts",
-      pluralDisplayName: "renderedArtifacts",
+      apiName: "characters",
+      displayName: "characters",
+      pluralDisplayName: "characters",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRenderedMediaArtifact,
-    metadata: {
-      apiName: "sourceSongSpec",
-      displayName: "sourceSongSpec",
-      pluralDisplayName: "sourceSongSpec",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCharacterAppearsInSong = defineLink({
-  apiName: "characterAppearsInSong",
-  one: {
     object: objCharacterProfile,
     metadata: {
-      apiName: "featuredSongs",
-      displayName: "featuredSongs",
-      pluralDisplayName: "featuredSongs",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSongSpec,
-    metadata: {
-      apiName: "castCharacter",
-      displayName: "castCharacter",
-      pluralDisplayName: "castCharacter",
+      apiName: "songSpec",
+      displayName: "songSpec",
+      pluralDisplayName: "songSpec",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkArtifactEvaluatedByGate = defineLink({
-  apiName: "artifactEvaluatedByGate",
+export const linkSongSpecSafetyResults = defineLink({
+  apiName: "songSpecSafetyResults",
   one: {
-    object: objRenderedMediaArtifact,
+    object: objSongSpec,
     metadata: {
-      apiName: "gateResults",
-      displayName: "gateResults",
-      pluralDisplayName: "gateResults",
+      apiName: "safetyResults",
+      displayName: "safetyResults",
+      pluralDisplayName: "safetyResults",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSafetyGateResult,
     metadata: {
-      apiName: "evaluatedArtifact",
-      displayName: "evaluatedArtifact",
-      pluralDisplayName: "evaluatedArtifact",
+      apiName: "songSpec",
+      displayName: "songSpec",
+      pluralDisplayName: "songSpec",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkArtifactPublishedAs = defineLink({
-  apiName: "artifactPublishedAs",
+export const linkSafetyResultMediaArtifacts = defineLink({
+  apiName: "safetyResultMediaArtifacts",
+  one: {
+    object: objSafetyGateResult,
+    metadata: {
+      apiName: "mediaArtifacts",
+      displayName: "mediaArtifacts",
+      pluralDisplayName: "mediaArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRenderedMediaArtifact,
+    metadata: {
+      apiName: "safetyResult",
+      displayName: "safetyResult",
+      pluralDisplayName: "safetyResult",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkMediaArtifactPublications = defineLink({
+  apiName: "mediaArtifactPublications",
   one: {
     object: objRenderedMediaArtifact,
     metadata: {
@@ -334,26 +395,91 @@ export const linkArtifactPublishedAs = defineLink({
   toMany: {
     object: objPublicationRecord,
     metadata: {
-      apiName: "publishedArtifact",
-      displayName: "publishedArtifact",
-      pluralDisplayName: "publishedArtifact",
+      apiName: "mediaArtifact",
+      displayName: "mediaArtifact",
+      pluralDisplayName: "mediaArtifact",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "dougakaKodomoToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "dougakaKodomoGovernedRecords",
+      displayName: "dougakaKodomoGovernedRecords",
+      pluralDisplayName: "dougakaKodomoGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCurriculumTopic,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "dougakaKodomoToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "dougakaKodomoDomainItems",
+      displayName: "dougakaKodomoDomainItems",
+      pluralDisplayName: "dougakaKodomoDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCurriculumTopic,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterCharacter = defineCreateObjectAction({
+  objectType: objCharacterProfile,
+  apiName: "register-character",
+  displayName: "Register Character",
+  description: "Register a new animated character profile with voice assignment and loop plan for use in song video generation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    characterName: reqStr(),
+    characterType: reqStr(),
+    loopPlan: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionGenerateSongSpec = defineCreateObjectAction({
   objectType: objSongSpec,
   apiName: "generate-song-spec",
   displayName: "Generate Song Spec",
-  description: "Invoke the song planner to produce a new song spec EDN from a curriculum topic, including lyrics, melody, and storyboard.",
+  description: "Generate a song specification (lyrics, melody EDN, storyboard) from a curriculum topic using the pure-planner architecture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    songTitle: reqStr(),
-    lyricsEdn: reqStr(),
-    melodyEdn: reqStr(),
+    title: reqStr(),
+    sectionCount: reqInt(),
+    repetitionRatio: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -365,14 +491,14 @@ export const actionGenerateSongSpec = defineCreateObjectAction({
 export const actionRunSafetyGate = defineCreateObjectAction({
   objectType: objSafetyGateResult,
   apiName: "run-safety-gate",
-  displayName: "Run Kids Safety Gate",
-  description: "Execute the deterministic safety boundary checks (loudness, flash, vocabulary, COPPA, IP similarity) against a rendered artifact.",
+  displayName: "Run Safety Gate",
+  description: "Execute the deterministic kids-safety gate (COPPA, vocabulary age, flash frequency, loudness, IP similarity) on a song spec.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    targetArtifactId: reqStr(),
-    passed: reqBool(),
+    gateVerdict: reqStr(),
     loudnessDb: reqDbl(),
+    flashFrequencyHz: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -384,14 +510,14 @@ export const actionRunSafetyGate = defineCreateObjectAction({
 export const actionRenderMedia = defineCreateObjectAction({
   objectType: objRenderedMediaArtifact,
   apiName: "render-media",
-  displayName: "Render Media Artifact",
-  description: "Trigger the compose and render pipeline to produce a video or audio artifact from an approved song spec.",
+  displayName: "Render Media",
+  description: "Invoke the ffmpeg composition pipeline to produce a beat-synced loop animation video or audio artifact.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    artifactType: reqStr(),
-    outputPath: reqStr(),
-    durationSeconds: reqInt(),
+    artifactPath: reqStr(),
+    mediaType: reqStr(),
+    resolutionWidth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -404,32 +530,13 @@ export const actionPublishToPlatform = defineCreateObjectAction({
   objectType: objPublicationRecord,
   apiName: "publish-to-platform",
   displayName: "Publish to Platform",
-  description: "Publish a safety-gated rendered artifact to an external platform with madeForKids flag and cadence scheduling.",
+  description: "Publish a rendered media artifact to an external platform with madeForKids=true metadata and cadence scheduling.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    platform: reqStr(),
+    platformName: reqStr(),
     madeForKids: reqBool(),
-    cadenceSchedule: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterCharacter = defineCreateObjectAction({
-  objectType: objCharacterProfile,
-  apiName: "register-character",
-  displayName: "Register Character",
-  description: "Create or update a character profile with sprite sheet, loop animation plan, and voice synthesis binding.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    characterName: reqStr(),
-    spriteSheetPath: reqStr(),
-    loopPlanEdn: reqStr(),
+    publishedUrl: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

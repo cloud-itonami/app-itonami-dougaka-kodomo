@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishToPlatform {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cadenceSchedule: {
-      displayName: 'CadenceSchedule';
+    cadenceSlot: {
+      displayName: 'CadenceSlot';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +28,6 @@ export namespace publishToPlatform {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    creditAcknowledged: {
-      displayName: 'CreditAcknowledged';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,12 +47,6 @@ export namespace publishToPlatform {
       nullable: false;
       type: 'string';
     };
-    externalUrl: {
-      displayName: 'ExternalUrl';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -65,8 +59,14 @@ export namespace publishToPlatform {
       nullable: false;
       type: 'boolean';
     };
-    platform: {
-      displayName: 'Platform';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    platformName: {
+      displayName: 'PlatformName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -76,6 +76,18 @@ export namespace publishToPlatform {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    publishedUrl: {
+      displayName: 'PublishedUrl';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +104,14 @@ export namespace publishToPlatform {
   };
 
   /**
-   * Publish a safety-gated rendered artifact to an external platform with madeForKids flag and cadence scheduling.
+   * Publish a rendered media artifact to an external platform with madeForKids=true metadata and cadence scheduling.
    */
   export interface Params {
-    readonly cadenceSchedule: ActionParam.PrimitiveType<'string'>;
+    readonly cadenceSlot?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly creditAcknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +119,19 @@ export namespace publishToPlatform {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly externalUrl?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly madeForKids: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly platform: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly platformName: ActionParam.PrimitiveType<'string'>;
 
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly publishedUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace publishToPlatform {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish a safety-gated rendered artifact to an external platform with madeForKids flag and cadence scheduling.
+     * Publish a rendered media artifact to an external platform with madeForKids=true metadata and cadence scheduling.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishToPlatform.Params,
@@ -140,30 +156,32 @@ export namespace publishToPlatform {
 }
 
 /**
- * Publish a safety-gated rendered artifact to an external platform with madeForKids flag and cadence scheduling.
+ * Publish a rendered media artifact to an external platform with madeForKids=true metadata and cadence scheduling.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cadenceSchedule
+ * @param {ActionParam.PrimitiveType<"string">} [cadenceSlot]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} [creditAcknowledged]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [externalUrl]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} madeForKids
- * @param {ActionParam.PrimitiveType<"string">} platform
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} platformName
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} publishedUrl
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishToPlatform extends ActionDefinition<publishToPlatform.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishToPlatform';
-    description: 'Publish a safety-gated rendered artifact to an external platform with madeForKids flag and cadence scheduling.';
+    description: 'Publish a rendered media artifact to an external platform with madeForKids=true metadata and cadence scheduling.';
     displayName: 'Publish to Platform';
     modifiedEntities: {
       PublicationRecord: {

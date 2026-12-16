@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runSafetyGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coppaCompliant: {
-      displayName: 'CoppaCompliant';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    durationSeconds: {
+      displayName: 'DurationSeconds';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -44,8 +50,14 @@ export namespace runSafetyGate {
     flashFrequencyHz: {
       displayName: 'FlashFrequencyHz';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
+    };
+    gateVerdict: {
+      displayName: 'GateVerdict';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,22 +65,28 @@ export namespace runSafetyGate {
       nullable: false;
       type: 'string';
     };
+    ipSimilarityScore: {
+      displayName: 'IpSimilarityScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     loudnessDb: {
       displayName: 'LoudnessDb';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    passed: {
-      displayName: 'Passed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    targetArtifactId: {
-      displayName: 'TargetArtifactId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,21 +101,23 @@ export namespace runSafetyGate {
       nullable: false;
       type: 'string';
     };
-    vocabularyAgeFit: {
-      displayName: 'VocabularyAgeFit';
+    vocabularyAgeScore: {
+      displayName: 'VocabularyAgeScore';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'integer';
     };
   };
 
   /**
-   * Execute the deterministic safety boundary checks (loudness, flash, vocabulary, COPPA, IP similarity) against a rendered artifact.
+   * Execute the deterministic kids-safety gate (COPPA, vocabulary age, flash frequency, loudness, IP similarity) on a song spec.
    */
   export interface Params {
-    readonly coppaCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly durationSeconds?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,27 +125,31 @@ export namespace runSafetyGate {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly flashFrequencyHz?: ActionParam.PrimitiveType<'double'> | null;
+    readonly flashFrequencyHz: ActionParam.PrimitiveType<'double'>;
+
+    readonly gateVerdict: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ipSimilarityScore?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly loudnessDb: ActionParam.PrimitiveType<'double'>;
 
-    readonly passed: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetArtifactId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly vocabularyAgeFit?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly vocabularyAgeScore?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the deterministic safety boundary checks (loudness, flash, vocabulary, COPPA, IP similarity) against a rendered artifact.
+     * Execute the deterministic kids-safety gate (COPPA, vocabulary age, flash frequency, loudness, IP similarity) on a song spec.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runSafetyGate.Params,
@@ -140,31 +164,34 @@ export namespace runSafetyGate {
 }
 
 /**
- * Execute the deterministic safety boundary checks (loudness, flash, vocabulary, COPPA, IP similarity) against a rendered artifact.
+ * Execute the deterministic kids-safety gate (COPPA, vocabulary age, flash frequency, loudness, IP similarity) on a song spec.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [coppaCompliant]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [durationSeconds]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [flashFrequencyHz]
+ * @param {ActionParam.PrimitiveType<"double">} flashFrequencyHz
+ * @param {ActionParam.PrimitiveType<"string">} gateVerdict
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"double">} [ipSimilarityScore]
  * @param {ActionParam.PrimitiveType<"double">} loudnessDb
- * @param {ActionParam.PrimitiveType<"boolean">} passed
- * @param {ActionParam.PrimitiveType<"string">} targetArtifactId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [vocabularyAgeFit]
+ * @param {ActionParam.PrimitiveType<"integer">} [vocabularyAgeScore]
  */
 export interface runSafetyGate extends ActionDefinition<runSafetyGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runSafetyGate';
-    description: 'Execute the deterministic safety boundary checks (loudness, flash, vocabulary, COPPA, IP similarity) against a rendered artifact.';
-    displayName: 'Run Kids Safety Gate';
+    description: 'Execute the deterministic kids-safety gate (COPPA, vocabulary age, flash frequency, loudness, IP similarity) on a song spec.';
+    displayName: 'Run Safety Gate';
     modifiedEntities: {
       SafetyGateResult: {
         created: true;

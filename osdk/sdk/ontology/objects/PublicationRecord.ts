@@ -17,43 +17,45 @@ import type {
 
 export namespace PublicationRecord {
   export type PropertyKeys =
-    | 'cadenceSchedule'
+    | 'cadenceSlot'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creditAcknowledged'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'externalUrl'
     | 'governanceStatus'
     | 'madeForKids'
-    | 'platform'
+    | 'ontologyVerificationState'
+    | 'platformName'
     | 'publishedAt'
+    | 'publishedUrl'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly publishedArtifact: $SingleLinkAccessor<RenderedMediaArtifact>;
+    readonly mediaArtifact: $SingleLinkAccessor<RenderedMediaArtifact>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CadenceSchedule'
+     *   display name: 'CadenceSlot'
      */
-    readonly cadenceSchedule: $PropType['string'] | undefined;
+    readonly cadenceSlot: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CreditAcknowledged'
-     */
-    readonly creditAcknowledged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,12 +77,6 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExternalUrl'
-     */
-    readonly externalUrl: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -93,15 +89,33 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Platform'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly platform: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlatformName'
+     */
+    readonly platformName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedUrl'
+     */
+    readonly publishedUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     strictProps: PublicationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PublicationRecord';
-    description: 'Record of a published song video to an external platform, including madeForKids flag, cadence scheduling, and Aozora distribution metadata.';
+    description: 'Record of a published video to an external platform with madeForKids metadata and cadence scheduling.';
     displayName: 'Publication Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      publishedArtifact: $ObjectMetadata.Link<RenderedMediaArtifact, false>;
+      mediaArtifact: $ObjectMetadata.Link<RenderedMediaArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,21 +182,21 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CadenceSchedule'
+       *   display name: 'CadenceSlot'
        */
-      cadenceSchedule: $PropertyDef<'string', 'nullable', 'single'>;
+      cadenceSlot: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CreditAcknowledged'
-       */
-      creditAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,12 +218,6 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExternalUrl'
-       */
-      externalUrl: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -222,15 +230,33 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Platform'
+       *   display name: 'OntologyVerificationState'
        */
-      platform: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlatformName'
+       */
+      platformName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedUrl'
+       */
+      publishedUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,30 +17,46 @@ import type {
 
 export namespace CharacterProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'characterName'
+    | 'characterType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isProtagonist'
-    | 'loopPlanEdn'
-    | 'spriteSheetPath'
+    | 'isActive'
+    | 'loopPlan'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'voiceId';
 
   export interface Links {
-    readonly featuredSongs: SongSpec.ObjectSet;
+    readonly songSpec: $SingleLinkAccessor<SongSpec>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CharacterName'
      */
     readonly characterName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharacterType'
+     */
+    readonly characterType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +90,33 @@ export namespace CharacterProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsProtagonist'
+     *   display name: 'IsActive'
      */
-    readonly isProtagonist: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoopPlanEdn'
+     *   display name: 'LoopPlan'
      */
-    readonly loopPlanEdn: $PropType['string'] | undefined;
+    readonly loopPlan: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpriteSheetPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly spriteSheetPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface CharacterProfile extends $ObjectTypeDefinition {
     strictProps: CharacterProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CharacterProfile';
-    description: 'Visual and behavioral profile for a 2D cutout character used in loop animation, including sprite references and motion primitives.';
+    description: 'Animated character definition used in cutout 2D loop animation for preschool videos.';
     displayName: 'Character Profile';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface CharacterProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      featuredSongs: $ObjectMetadata.Link<SongSpec, true>;
+      songSpec: $ObjectMetadata.Link<SongSpec, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +189,21 @@ export interface CharacterProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CharacterName'
        */
       characterName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharacterType'
+       */
+      characterType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +237,33 @@ export interface CharacterProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProtagonist'
+       *   display name: 'IsActive'
        */
-      isProtagonist: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoopPlanEdn'
+       *   display name: 'LoopPlan'
        */
-      loopPlanEdn: $PropertyDef<'string', 'nullable', 'single'>;
+      loopPlan: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpriteSheetPath'
+       *   display name: 'OntologyVerificationState'
        */
-      spriteSheetPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

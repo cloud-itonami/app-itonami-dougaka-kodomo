@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SongSpec } from './SongSpec.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +19,47 @@ import type {
 
 export namespace CurriculumTopic {
   export type PropertyKeys =
+    | 'ageRangeMax'
+    | 'ageRangeMin'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'relatedCharacters'
-    | 'topicDescription'
+    | 'isicCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'topicName'
     | 'updatedAt'
     | 'validationDigest'
     | 'vocabularyLevel';
 
   export interface Links {
-    readonly generatedSongSpecs: SongSpec.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly songSpecs: SongSpec.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AgeRangeMax'
+     */
+    readonly ageRangeMax: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AgeRangeMin'
+     */
+    readonly ageRangeMin: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +93,21 @@ export namespace CurriculumTopic {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsicCode'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isicCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelatedCharacters'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly relatedCharacters: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TopicDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly topicDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +162,7 @@ export interface CurriculumTopic extends $ObjectTypeDefinition {
     strictProps: CurriculumTopic.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CurriculumTopic';
-    description: 'A single educational topic from the preschool curriculum that drives song generation, such as animals, colors, or numbers.';
+    description: 'A single preschool learning theme (e.g. animals, colors, numbers) that drives song generation.';
     displayName: 'Curriculum Topic';
     icon: {
       type: 'blueprint';
@@ -146,18 +171,38 @@ export interface CurriculumTopic extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatedSongSpecs: $ObjectMetadata.Link<SongSpec, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      songSpecs: $ObjectMetadata.Link<SongSpec, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AgeRangeMax'
+       */
+      ageRangeMax: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AgeRangeMin'
+       */
+      ageRangeMin: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +236,21 @@ export interface CurriculumTopic extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsicCode'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelatedCharacters'
+       *   display name: 'OntologyVerificationState'
        */
-      relatedCharacters: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TopicDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      topicDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

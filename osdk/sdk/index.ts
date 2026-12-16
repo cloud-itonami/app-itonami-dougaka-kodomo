@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CharacterProfile,
   CurriculumTopic,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PublicationRecord,
   RenderedMediaArtifact,
   SafetyGateResult,

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateSongSpec {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,40 +47,46 @@ export namespace generateSongSpec {
       nullable: false;
       type: 'string';
     };
-    lyricsEdn: {
-      displayName: 'LyricsEdn';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    melodyEdn: {
-      displayName: 'MelodyEdn';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    melodyRangeSemitones: {
-      displayName: 'MelodyRangeSemitones';
+    melodyKey: {
+      displayName: 'MelodyKey';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     repetitionRatio: {
       displayName: 'RepetitionRatio';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
-    songTitle: {
-      displayName: 'SongTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    storyboardEdn: {
-      displayName: 'StoryboardEdn';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    sectionCount: {
+      displayName: 'SectionCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    tempoBpm: {
+      displayName: 'TempoBpm';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    title: {
+      displayName: 'Title';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +104,11 @@ export namespace generateSongSpec {
   };
 
   /**
-   * Invoke the song planner to produce a new song spec EDN from a curriculum topic, including lyrics, melody, and storyboard.
+   * Generate a song specification (lyrics, melody EDN, storyboard) from a curriculum topic using the pure-planner architecture.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +119,19 @@ export namespace generateSongSpec {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lyricsEdn: ActionParam.PrimitiveType<'string'>;
+    readonly melodyKey?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly melodyEdn: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly melodyRangeSemitones?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repetitionRatio: ActionParam.PrimitiveType<'double'>;
 
-    readonly repetitionRatio?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly songTitle: ActionParam.PrimitiveType<'string'>;
+    readonly sectionCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly storyboardEdn?: ActionParam.PrimitiveType<'string'> | null;
+    readonly tempoBpm?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace generateSongSpec {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invoke the song planner to produce a new song spec EDN from a curriculum topic, including lyrics, melody, and storyboard.
+     * Generate a song specification (lyrics, melody EDN, storyboard) from a curriculum topic using the pure-planner architecture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateSongSpec.Params,
@@ -140,30 +156,32 @@ export namespace generateSongSpec {
 }
 
 /**
- * Invoke the song planner to produce a new song spec EDN from a curriculum topic, including lyrics, melody, and storyboard.
+ * Generate a song specification (lyrics, melody EDN, storyboard) from a curriculum topic using the pure-planner architecture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} lyricsEdn
- * @param {ActionParam.PrimitiveType<"string">} melodyEdn
- * @param {ActionParam.PrimitiveType<"integer">} [melodyRangeSemitones]
- * @param {ActionParam.PrimitiveType<"double">} [repetitionRatio]
- * @param {ActionParam.PrimitiveType<"string">} songTitle
- * @param {ActionParam.PrimitiveType<"string">} [storyboardEdn]
+ * @param {ActionParam.PrimitiveType<"string">} [melodyKey]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} repetitionRatio
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} sectionCount
+ * @param {ActionParam.PrimitiveType<"integer">} [tempoBpm]
+ * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateSongSpec extends ActionDefinition<generateSongSpec.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateSongSpec';
-    description: 'Invoke the song planner to produce a new song spec EDN from a curriculum topic, including lyrics, melody, and storyboard.';
+    description: 'Generate a song specification (lyrics, melody EDN, storyboard) from a curriculum topic using the pure-planner architecture.';
     displayName: 'Generate Song Spec';
     modifiedEntities: {
       SongSpec: {
